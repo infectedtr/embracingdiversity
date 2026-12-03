@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery - Embracing Diversity</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary: #2563eb; --accent: #7c3aed; --bg: #f8fafc; --text: #0f172a; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    h1, h2, h3 { font-family: 'Outfit', sans-serif; }
+    .site-header { background: rgba(255,255,255,0.85); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid #e2e8f0; }
+    .header-container { max-width: 1400px; margin: 0 auto; height: 90px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; }
+    .logo-container { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-img { height: 50px; border-radius: 10px; }
+    .logo-title { font-size: 1.4rem; font-weight: 800; color: #1e293b; }
+    .nav-menu ul { display: flex; list-style: none; gap: 5px; }
+    .nav-link { text-decoration: none; color: #475569; font-weight: 600; padding: 10px 18px; border-radius: 12px; transition: 0.3s; font-size: 0.95rem; }
+    .nav-link:hover { background: rgba(99, 102, 241, 0.08); color: var(--primary); }
+    .nav-link.active-page { color: var(--primary); background: rgba(99, 102, 241, 0.12); }
+    .has-dropdown { position: relative; }
+    .dropdown-content { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(10px); background: white; min-width: 220px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); opacity: 0; visibility: hidden; transition: 0.3s; padding: 10px; border: 1px solid #f1f5f9; }
+    .has-dropdown:hover .dropdown-content { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+    .hero-section { padding: 100px 20px; text-align: center; background: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.05) 0%, transparent 40%); }
+    .hero-title { font-size: 3.5rem; margin-bottom: 20px; letter-spacing: -1.5px; }
+    .content-wrapper { max-width: 1200px; margin: 0 auto; padding: 0 20px 100px; }
+    .page-card { background: white; border-radius: 40px; padding: 60px; box-shadow: 0 10px 50px rgba(0,0,0,0.02); border: 1px solid #f1f5f9; }
+    
+    .filter-bar { display: flex; justify-content: center; gap: 15px; margin-bottom: 40px; }
+    .filter-btn { padding: 12px 25px; border-radius: 20px; border: none; background: white; color: #64748b; font-weight: 700; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+    .filter-btn.active { background: var(--primary); color: white; }
+    .gallery-card.hidden { display: none; }
+    .site-footer { background: #0f172a; color: #f8fafc; padding: 80px 40px; margin-top: 100px; }
+    .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; }
+    @media (max-width: 768px) { .main-nav { display: none; } .hero-title { font-size: 2.5rem; } .footer-content { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="logo-container">
+        <img src="uploads/logo.png" class="logo-img" onerror="this.style.display='none'">
+        <span class="logo-title">Embracing Diversity</span>
+      </a>
+      <nav class="nav-menu">
+    <ul>
+      <li><a href="index.html" class="nav-link ">Home</a></li>
+      
+          <li class="">
+            <a href="about.html" class="nav-link ">About the Project </a>
+            
+          </li>
+        
+          <li class="">
+            <a href="activities.html" class="nav-link ">Activities </a>
+            
+          </li>
+        
+          <li class="">
+            <a href="partners.html" class="nav-link ">Project Partners </a>
+            
+          </li>
+        
+          <li class="">
+            <a href="contact.html" class="nav-link ">Contact </a>
+            
+          </li>
+        
+          <li class="">
+            <a href="gallery.html" class="nav-link active-page">Gallery </a>
+            
+          </li>
+        
+    </ul>
+  </nav>
+      <a href="javascript:switchLang('tr')" style="text-decoration:none; font-weight:800; color:var(--primary);">TR</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero-section"><h1 class="hero-title">Gallery</h1></section>
+    <div class="content-wrapper"><div class="page-card"><article>
+      
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterGallery('all')">✨ All</button>
+        <button class="filter-btn" onclick="filterGallery('Çekya')">🇨🇿 Çekya</button><button class="filter-btn" onclick="filterGallery('Türkiye')">🇹🇷 Türkiye</button><button class="filter-btn" onclick="filterGallery('Litvanya')">🇱🇹 Litvanya</button>
+      </div>
+    
+      <div class="gallery-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; margin-top: 40px;">
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030578_7425.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030581_3732.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030582_2736.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030583_1254.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030585_6323.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030585_170.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030587_3212.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030587_6166.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030588_7125.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030589_800.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030590_9977.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030592_2713.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030594_9617.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030595_8477.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030596_2182.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030597_9003.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030598_4521.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030599_7555.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030600_8777.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030601_892.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030602_1637.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030603_3799.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030604_3019.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030605_1170.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030606_863.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030607_3259.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030608_2668.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030609_5106.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030610_8115.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030611_8554.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030614_4047.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030615_4393.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030615_6950.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030616_3250.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030617_8121.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Türkiye" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_root_1777639030619_5274.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Türkiye</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Türkiye" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_root_1777639030620_4664.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Türkiye</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Türkiye" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_root_1777639030621_6015.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Türkiye</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Türkiye" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_root_1777639030623_9089.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Türkiye</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Türkiye" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_root_1777639030624_2823.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Türkiye</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Türkiye" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_root_1777639030625_2567.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Türkiye</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Türkiye" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_root_1777639030626_7888.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Türkiye</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030627_4333.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030628_8573.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030629_4026.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030630_9860.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030630_2550.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030632_4090.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030632_3274.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030634_8812.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030634_145.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030635_5161.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030637_7566.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030638_6075.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030639_8545.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030640_2718.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030641_3095.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030642_8402.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030642_1558.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030643_4410.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030645_2101.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030646_2555.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030648_160.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030649_7500.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030652_9808.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030653_6096.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030654_490.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030655_9647.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030657_2046.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030658_3798.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030659_9341.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030660_6996.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030661_5336.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030662_3639.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030663_2586.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030664_8725.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030665_5784.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030667_1339.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030668_3754.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030670_7316.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030671_5389.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030672_3429.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030674_9242.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030675_4368.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030676_7244.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030678_2362.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030679_3184.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030680_8894.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030681_2258.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030682_3108.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030683_9520.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030684_7722.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030685_7470.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030686_1484.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030687_3572.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030688_8919.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030689_1515.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030690_2947.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030691_6931.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030692_8244.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030693_8882.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030694_3163.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030695_1390.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030696_2981.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030697_9198.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030699_6204.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030700_222.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030702_8701.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030703_414.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030704_571.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030705_974.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030706_3326.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030707_3029.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030708_3665.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030709_7503.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030710_3325.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030711_1504.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030712_9984.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030712_7639.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030713_6901.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030714_6482.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030715_7217.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030716_7873.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030717_7160.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030718_6849.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030718_8187.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030719_6017.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030721_539.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030722_6664.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030723_863.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030724_2419.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030725_3996.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030726_251.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030727_3634.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030728_7379.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030730_9509.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030731_1139.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030732_4473.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030734_2253.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030735_642.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030736_8469.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030737_2488.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030737_4913.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030738_4842.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030739_4973.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030740_471.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030741_6220.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030742_6569.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030743_5851.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030744_9239.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030745_5453.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030745_4019.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030746_299.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030747_2022.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030748_4271.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030749_6251.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030750_8669.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030751_9986.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030752_5361.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/imported_1777639030752_3309.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/prag/prag_day1_1.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/prag/prag_day1_2.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/prag/prag_day2_1.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/prag/prag_day2_2.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/prag/prag_day3_1.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/prag/prag_day3_2.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/prag/prag_day4_1.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/prag/prag_day4_2.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/prag/prag_day5_1.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/prag/prag_day5_2.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/prag/prag_day6_1.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/prag/prag_day6_2.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Çekya</span>
+            </div>
+          </div>
+        
+      </div>
+    </article></div></div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div><h3>Embracing Diversity</h3><p>Erasmus+ Projesi</p></div>
+      <div><h4>Navigasyon</h4><ul><li><a href="index.html" style="color:white;text-decoration:none">Ana Sayfa</a></li></ul></div>
+      <div><h4>İletişim</h4><p>gencpsikologlarr.der@gmail.com</p></div>
+    </div>
+  </footer>
+  <script>
+    function filterGallery(cat) {
+      document.querySelectorAll('.gallery-card').forEach(c => {
+        c.classList.toggle('hidden', cat !== 'all' && c.dataset.category !== cat);
+      });
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.toggle('active', b.innerText.includes(cat) || (cat === 'all' && (b.innerText.includes('Tümü') || b.innerText.includes('All'))));
+      });
+    }
+  </script>
+<script>
+function switchLang(lang) {
+  var page = location.pathname.split('/').pop().replace('.html','').replace('_en','').replace('_tr','');
+  if (!page || page === '' || page === 'index') page = 'index';
+  if (lang === 'en') location.href = page + '_en.html';
+  else location.href = (page === 'index' ? 'index' : page) + '.html';
+}
+</script>
+</body>
+</html>

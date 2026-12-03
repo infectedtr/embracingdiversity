@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medya & Çıktılar - Embracing Diversity</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary: #2563eb; --accent: #7c3aed; --bg: #f8fafc; --text: #0f172a; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    h1, h2, h3 { font-family: 'Outfit', sans-serif; }
+    .site-header { background: rgba(255,255,255,0.85); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid #e2e8f0; }
+    .header-container { max-width: 1400px; margin: 0 auto; height: 90px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; }
+    .logo-container { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-img { height: 50px; border-radius: 10px; }
+    .logo-title { font-size: 1.4rem; font-weight: 800; color: #1e293b; }
+    .nav-menu ul { display: flex; list-style: none; gap: 5px; }
+    .nav-link { text-decoration: none; color: #475569; font-weight: 600; padding: 10px 18px; border-radius: 12px; transition: 0.3s; font-size: 0.95rem; }
+    .nav-link:hover { background: rgba(99, 102, 241, 0.08); color: var(--primary); }
+    .nav-link.active-page { color: var(--primary); background: rgba(99, 102, 241, 0.12); }
+    .has-dropdown { position: relative; }
+    .dropdown-content { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(10px); background: white; min-width: 220px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); opacity: 0; visibility: hidden; transition: 0.3s; padding: 10px; border: 1px solid #f1f5f9; }
+    .has-dropdown:hover .dropdown-content { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+    .hero-section { padding: 100px 20px; text-align: center; background: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.05) 0%, transparent 40%); }
+    .hero-title { font-size: 3.5rem; margin-bottom: 20px; letter-spacing: -1.5px; }
+    .content-wrapper { max-width: 1200px; margin: 0 auto; padding: 0 20px 100px; }
+    .page-card { background: white; border-radius: 40px; padding: 60px; box-shadow: 0 10px 50px rgba(0,0,0,0.02); border: 1px solid #f1f5f9; }
+    
+    .filter-bar { display: flex; justify-content: center; gap: 15px; margin-bottom: 40px; }
+    .filter-btn { padding: 12px 25px; border-radius: 20px; border: none; background: white; color: #64748b; font-weight: 700; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+    .filter-btn.active { background: var(--primary); color: white; }
+    .gallery-card.hidden { display: none; }
+    .site-footer { background: #0f172a; color: #f8fafc; padding: 80px 40px; margin-top: 100px; }
+    .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; }
+    @media (max-width: 768px) { .main-nav { display: none; } .hero-title { font-size: 2.5rem; } .footer-content { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="logo-container">
+        <img src="uploads/logo.png" class="logo-img" onerror="this.style.display='none'">
+        <span class="logo-title">Embracing Diversity</span>
+      </a>
+      <nav class="nav-menu">
+    <ul>
+      <li><a href="index.html" class="nav-link ">Ana Sayfa</a></li>
+      
+          <li class="">
+            <a href="about.html" class="nav-link ">Proje Hakkında </a>
+            
+          </li>
+        
+          <li class="">
+            <a href="activities.html" class="nav-link ">Aktiviteler </a>
+            
+          </li>
+        
+          <li class="">
+            <a href="partners.html" class="nav-link ">Proje Ortakları </a>
+            
+          </li>
+        
+          <li class="">
+            <a href="contact.html" class="nav-link ">İletişim </a>
+            
+          </li>
+        
+          <li class="">
+            <a href="gallery.html" class="nav-link ">Galeri </a>
+            
+          </li>
+        
+    </ul>
+  </nav>
+      <a href="javascript:switchLang('en')" style="text-decoration:none; font-weight:800; color:var(--primary);">EN</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero-section"><h1 class="hero-title">Medya & Çıktılar</h1></section>
+    <div class="content-wrapper"><div class="page-card"><article>
+            <div class="content-area">
+                <h2 style="margin-bottom: 30px;">Fotoğraf Galerisi</h2>
+                <p>Proje süresince gerçekleştirdiğimiz etkinliklerin fotoğraflarına aşağıdaki linklerden ulaşabilirsiniz:</p>
+                <ul style="margin-top: 20px; list-style: none; padding: 0;">
+                    <li style="margin-bottom: 15px;">
+                        <a href="https://drive.google.com/drive/folders/1UGQdOTG3eiv38NPs0lIikd2cubir9zs2" target="_blank" style="color: #2563eb; font-weight: 600;">📁 Proje Görselleri (Klasör 1)</a>
+                    </li>
+                    <li style="margin-bottom: 15px;">
+                        <a href="https://drive.google.com/drive/folders/16EYsB0TgdkDG9I1HIFNu-tnX85KQ4PGa" target="_blank" style="color: #2563eb; font-weight: 600;">📁 Proje Görselleri (Klasör 2)</a>
+                    </li>
+                </ul>
+                <div style="margin-top: 50px; padding: 40px; background: #f1f5f9; border-radius: 24px; text-align: center;">
+                    <h3 style="margin-bottom: 15px;">Canva Sunumu</h3>
+                    <p style="margin-bottom: 25px;">Proje detaylarını içeren Canva tasarımına göz atın:</p>
+                    <a href="https://www.canva.com/design/DAG6GpjmmNM/eDI4mnOmnsSBD8QsXdG7yw/edit" target="_blank" style="background: #2563eb; color: white; padding: 12px 24px; border-radius: 12px; text-decoration: none; font-weight: 700;">Canva'da Görüntüle</a>
+                </div>
+            </div>
+        </article></div></div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div><h3>Embracing Diversity</h3><p>Erasmus+ Projesi</p></div>
+      <div><h4>Navigasyon</h4><ul><li><a href="index.html" style="color:white;text-decoration:none">Ana Sayfa</a></li></ul></div>
+      <div><h4>İletişim</h4><p>gencpsikologlarr.der@gmail.com</p></div>
+    </div>
+  </footer>
+  <script>
+    function filterGallery(cat) {
+      document.querySelectorAll('.gallery-card').forEach(c => {
+        c.classList.toggle('hidden', cat !== 'all' && c.dataset.category !== cat);
+      });
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.toggle('active', b.innerText.includes(cat) || (cat === 'all' && (b.innerText.includes('Tümü') || b.innerText.includes('All'))));
+      });
+    }
+  </script>
+<script>
+function switchLang(lang) {
+  var page = location.pathname.split('/').pop().replace('.html','').replace('_en','').replace('_tr','');
+  if (!page || page === '' || page === 'index') page = 'index';
+  if (lang === 'en') location.href = page + '_en.html';
+  else location.href = (page === 'index' ? 'index' : page) + '.html';
+}
+</script>
+</body>
+</html>

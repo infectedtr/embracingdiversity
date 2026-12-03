@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Embracing Diversity</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary: #2563eb; --accent: #7c3aed; --bg: #f8fafc; --text: #0f172a; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    h1, h2, h3 { font-family: 'Outfit', sans-serif; }
+    .site-header { background: rgba(255,255,255,0.85); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid #e2e8f0; }
+    .header-container { max-width: 1400px; margin: 0 auto; height: 90px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; }
+    .logo-container { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-img { height: 50px; border-radius: 10px; }
+    .logo-title { font-size: 1.4rem; font-weight: 800; color: #1e293b; }
+    .nav-menu ul { display: flex; list-style: none; gap: 5px; }
+    .nav-link { text-decoration: none; color: #475569; font-weight: 600; padding: 10px 18px; border-radius: 12px; transition: 0.3s; font-size: 0.95rem; }
+    .nav-link:hover { background: rgba(99, 102, 241, 0.08); color: var(--primary); }
+    .nav-link.active-page { color: var(--primary); background: rgba(99, 102, 241, 0.12); }
+    .has-dropdown { position: relative; }
+    .dropdown-content { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(10px); background: white; min-width: 220px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); opacity: 0; visibility: hidden; transition: 0.3s; padding: 10px; border: 1px solid #f1f5f9; }
+    .has-dropdown:hover .dropdown-content { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+    .hero-section { padding: 100px 20px; text-align: center; background: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.05) 0%, transparent 40%); }
+    .hero-title { font-size: 3.5rem; margin-bottom: 20px; letter-spacing: -1.5px; }
+    .content-wrapper { max-width: 1200px; margin: 0 auto; padding: 0 20px 100px; }
+    .page-card { background: white; border-radius: 40px; padding: 60px; box-shadow: 0 10px 50px rgba(0,0,0,0.02); border: 1px solid #f1f5f9; }
+    .page-card { background: transparent; box-shadow: none; padding: 0; border: none; }
+    .filter-bar { display: flex; justify-content: center; gap: 15px; margin-bottom: 40px; }
+    .filter-btn { padding: 12px 25px; border-radius: 20px; border: none; background: white; color: #64748b; font-weight: 700; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+    .filter-btn.active { background: var(--primary); color: white; }
+    .gallery-card.hidden { display: none; }
+    .site-footer { background: #0f172a; color: #f8fafc; padding: 80px 40px; margin-top: 100px; }
+    .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; }
+    @media (max-width: 768px) { .main-nav { display: none; } .hero-title { font-size: 2.5rem; } .footer-content { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="logo-container">
+        <img src="uploads/logo.png" class="logo-img" onerror="this.style.display='none'">
+        <span class="logo-title">Embracing Diversity</span>
+      </a>
+      <nav class="nav-menu">
+    <ul>
+      <li><a href="index.html" class="nav-link active-page">Home</a></li>
+      
+          <li class="">
+            <a href="about.html" class="nav-link ">About the Project </a>
+            
+          </li>
+        
+          <li class="">
+            <a href="activities.html" class="nav-link ">Activities </a>
+            
+          </li>
+        
+          <li class="">
+            <a href="partners.html" class="nav-link ">Project Partners </a>
+            
+          </li>
+        
+          <li class="">
+            <a href="contact.html" class="nav-link ">Contact </a>
+            
+          </li>
+        
+          <li class="">
+            <a href="gallery.html" class="nav-link ">Gallery </a>
+            
+          </li>
+        
+    </ul>
+  </nav>
+      <a href="javascript:switchLang('tr')" style="text-decoration:none; font-weight:800; color:var(--primary);">TR</a>
+    </div>
+  </header>
+  <main>
+    
+    <div class="content-wrapper"><div class="page-card"><article>
+<div class="hero-wrapper" style="text-align:center; padding:60px 0;">
+    <h2 style="font-size:3.5rem; font-weight:800; color:#1e293b; margin-bottom:20px; line-height:1.2;">Embracing Diversity</h2>
+    <p style="font-size:1.4rem; color:#64748b; max-width:800px; margin:0 auto 50px auto; line-height:1.8;">
+        An Erasmus+ KA210 project carried out in partnership with Turkey, Czechia, and Lithuania, strengthening intercultural dialogue and inclusivity through youth work.
+    </p>
+    
+    <div class="logo-hero-container" style="margin: 0 auto; display: flex; justify-content: center;">
+        <div style="background: white; padding: 40px; border-radius: 40px; box-shadow: 0 20px 60px rgba(0,0,0,0.06); display: inline-block;">
+            <img src="uploads/Embracing_Diversity_Logo_clean.png" alt="Embracing Diversity Logo" style="max-width:350px; display: block;">
+        </div>
+    </div>
+</div>
+
+<div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin: 80px 0 60px 0;">
+    <div class="stat-card" style="background:white; padding:40px; border-radius:35px; box-shadow:0 15px 40px rgba(0,0,0,0.04); text-align:center; border:1px solid #f1f5f9;">
+        <div style="font-size:4rem; font-weight:800; color:#6366f1;">3</div>
+        <div style="font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:1px;">Partner Countries</div>
+    </div>
+    <div class="stat-card" style="background:white; padding:40px; border-radius:35px; box-shadow:0 15px 40px rgba(0,0,0,0.04); text-align:center; border:1px solid #f1f5f9;">
+        <div style="font-size:4rem; font-weight:800; color:#a855f7;">60+</div>
+        <div style="font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:1px;">Young Participants</div>
+    </div>
+    <div class="stat-card" style="background:white; padding:40px; border-radius:35px; box-shadow:0 15px 40px rgba(0,0,0,0.04); text-align:center; border:1px solid #f1f5f9;">
+        <div style="font-size:4rem; font-weight:800; color:#ec4899;">12</div>
+        <div style="font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:1px;">Months Duration</div>
+    </div>
+</div>
+
+<section class="mobility-highlight" style="margin-top:100px;">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:40px;">
+        <h2 style="font-size:2.5rem; color:#1e293b;">Highlighted Mobilities</h2>
+        <a href="gallery.html" style="color:#6366f1; font-weight:600; text-decoration:none;">Explore All →</a>
+    </div>
+    
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:40px;">
+        <div class="mobility-box" style="background:white; padding:30px; border-radius:40px; box-shadow:0 20px 50px rgba(0,0,0,0.05);">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:25px;">
+                <img src="uploads/prag/prag_day1_1.jpeg" style="width:100%; aspect-ratio:1; object-fit:cover; border-radius:15px;"><img src="uploads/prag/prag_day1_2.jpeg" style="width:100%; aspect-ratio:1; object-fit:cover; border-radius:15px;"><img src="uploads/prag/prag_day2_1.jpeg" style="width:100%; aspect-ratio:1; object-fit:cover; border-radius:15px;"><img src="uploads/prag/prag_day2_2.jpeg" style="width:100%; aspect-ratio:1; object-fit:cover; border-radius:15px;">
+            </div>
+            <h3 style="font-size:1.8rem; margin-bottom:15px;">Czechia (Prague)</h3>
+            <p style="color:#64748b; line-height:1.7; margin-bottom:20px;">Workshops on youth work and anti-discrimination were held during the intensive 6-day program.</p>
+            <a href="gallery.html" class="btn-secondary" style="color:#6366f1; text-decoration:none; font-weight:600;">Details →</a>
+        </div>
+        
+        <div class="mobility-box" style="background:white; padding:30px; border-radius:40px; box-shadow:0 20px 50px rgba(0,0,0,0.05);">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:25px;">
+                <img src="uploads/imported_1777639030627_4333.jpeg" style="width:100%; aspect-ratio:1; object-fit:cover; border-radius:15px;"><img src="uploads/imported_1777639030628_8573.jpeg" style="width:100%; aspect-ratio:1; object-fit:cover; border-radius:15px;"><img src="uploads/imported_1777639030629_4026.jpeg" style="width:100%; aspect-ratio:1; object-fit:cover; border-radius:15px;"><img src="uploads/imported_1777639030630_9860.jpeg" style="width:100%; aspect-ratio:1; object-fit:cover; border-radius:15px;">
+            </div>
+            <h3 style="font-size:1.8rem; margin-bottom:15px;">Lithuania (Tauragė)</h3>
+            <p style="color:#64748b; line-height:1.7; margin-bottom:20px;">A mobility period full of outdoor sports, canoe tours, and social inclusion-themed visits.</p>
+            <a href="gallery.html" class="btn-secondary" style="color:#6366f1; text-decoration:none; font-weight:600;">Details →</a>
+        </div>
+    </div>
+</section>
+</article></div></div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div><h3>Embracing Diversity</h3><p>Erasmus+ Projesi</p></div>
+      <div><h4>Navigasyon</h4><ul><li><a href="index.html" style="color:white;text-decoration:none">Ana Sayfa</a></li></ul></div>
+      <div><h4>İletişim</h4><p>gencpsikologlarr.der@gmail.com</p></div>
+    </div>
+  </footer>
+  <script>
+    function filterGallery(cat) {
+      document.querySelectorAll('.gallery-card').forEach(c => {
+        c.classList.toggle('hidden', cat !== 'all' && c.dataset.category !== cat);
+      });
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.toggle('active', b.innerText.includes(cat) || (cat === 'all' && (b.innerText.includes('Tümü') || b.innerText.includes('All'))));
+      });
+    }
+  </script>
+<script>
+function switchLang(lang) {
+  var page = location.pathname.split('/').pop().replace('.html','').replace('_en','').replace('_tr','');
+  if (!page || page === '' || page === 'index') page = 'index';
+  if (lang === 'en') location.href = page + '_en.html';
+  else location.href = (page === 'index' ? 'index' : page) + '.html';
+}
+</script>
+</body>
+</html>

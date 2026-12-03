@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Partners - Embracing Diversity</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary: #2563eb; --accent: #7c3aed; --bg: #f8fafc; --text: #0f172a; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    h1, h2, h3 { font-family: 'Outfit', sans-serif; }
+    .site-header { background: rgba(255,255,255,0.85); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid #e2e8f0; }
+    .header-container { max-width: 1400px; margin: 0 auto; height: 90px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; }
+    .logo-container { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-img { height: 50px; border-radius: 10px; }
+    .logo-title { font-size: 1.4rem; font-weight: 800; color: #1e293b; }
+    .nav-menu ul { display: flex; list-style: none; gap: 5px; }
+    .nav-link { text-decoration: none; color: #475569; font-weight: 600; padding: 10px 18px; border-radius: 12px; transition: 0.3s; font-size: 0.95rem; }
+    .nav-link:hover { background: rgba(99, 102, 241, 0.08); color: var(--primary); }
+    .nav-link.active-page { color: var(--primary); background: rgba(99, 102, 241, 0.12); }
+    .has-dropdown { position: relative; }
+    .dropdown-content { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(10px); background: white; min-width: 220px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); opacity: 0; visibility: hidden; transition: 0.3s; padding: 10px; border: 1px solid #f1f5f9; }
+    .has-dropdown:hover .dropdown-content { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+    .hero-section { padding: 100px 20px; text-align: center; background: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.05) 0%, transparent 40%); }
+    .hero-title { font-size: 3.5rem; margin-bottom: 20px; letter-spacing: -1.5px; }
+    .content-wrapper { max-width: 1200px; margin: 0 auto; padding: 0 20px 100px; }
+    .page-card { background: white; border-radius: 40px; padding: 60px; box-shadow: 0 10px 50px rgba(0,0,0,0.02); border: 1px solid #f1f5f9; }
+    
+    .filter-bar { display: flex; justify-content: center; gap: 15px; margin-bottom: 40px; }
+    .filter-btn { padding: 12px 25px; border-radius: 20px; border: none; background: white; color: #64748b; font-weight: 700; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+    .filter-btn.active { background: var(--primary); color: white; }
+    .gallery-card.hidden { display: none; }
+    .site-footer { background: #0f172a; color: #f8fafc; padding: 80px 40px; margin-top: 100px; }
+    .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; }
+    @media (max-width: 768px) { .main-nav { display: none; } .hero-title { font-size: 2.5rem; } .footer-content { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="logo-container">
+        <img src="uploads/logo.png" class="logo-img" onerror="this.style.display='none'">
+        <span class="logo-title">Embracing Diversity</span>
+      </a>
+      <nav class="nav-menu">
+    <ul>
+      <li><a href="index.html" class="nav-link ">Ana Sayfa</a></li>
+      
+          <li class="">
+            <a href="about.html" class="nav-link ">Proje Hakkında </a>
+            
+          </li>
+        
+          <li class="">
+            <a href="activities.html" class="nav-link ">Aktiviteler </a>
+            
+          </li>
+        
+          <li class="">
+            <a href="partners.html" class="nav-link active-page">Proje Ortakları </a>
+            
+          </li>
+        
+          <li class="">
+            <a href="contact.html" class="nav-link ">İletişim </a>
+            
+          </li>
+        
+          <li class="">
+            <a href="gallery.html" class="nav-link ">Galeri </a>
+            
+          </li>
+        
+    </ul>
+  </nav>
+      <a href="javascript:switchLang('en')" style="text-decoration:none; font-weight:800; color:var(--primary);">EN</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero-section"><h1 class="hero-title">Project Partners</h1></section>
+    <div class="content-wrapper"><div class="page-card"><article>
+<div class="content-area">
+    <h2 style="font-size: 2.5rem; font-weight: 800; color: #1e293b; margin-bottom: 20px; text-align: center;">Proje Ortakları</h2>
+    <p style="font-size: 1.2rem; color: #64748b; margin-bottom: 60px; text-align: center; max-width: 800px; margin-left: auto; margin-right: auto;">Embracing Diversity projesi, vizyonu ve hedefleri ortak olan üç farklı ülkenin güçlü kuruluşları tarafından yürütülmektedir.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px;">
+        
+        <!-- Partner 1: Türkiye -->
+        <div style="background: white; border-radius: 24px; padding: 40px; box-shadow: 0 15px 40px rgba(0,0,0,0.04); border: 1px solid #f1f5f9; display: flex; flex-direction: column;">
+            <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 25px;">
+                <img src="uploads/turkey_logo.jpeg" alt="Türkiye" style="width: 80px; height: 80px; object-fit: contain; border-radius: 15px; background: #f8fafc; padding: 10px; border: 1px solid #e2e8f0; flex-shrink: 0;" onerror="this.outerHTML='<div style=\'width: 80px; height: 80px; background: #fee2e2; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem;\'>🇹🇷</div>'">
+                <div>
+                    <h3 style="font-size: 1.3rem; font-weight: 800; color: #1e293b; line-height: 1.3;">Gelişimci Genç<br>Psikologlar Derneği</h3>
+                    <span style="font-size: 0.9rem; font-weight: 700; color: #ef4444; background: #fee2e2; padding: 4px 12px; border-radius: 20px; display: inline-block; margin-top: 8px;">🇹🇷 Türkiye</span>
+                </div>
+            </div>
+            
+            <div style="flex-grow: 1;">
+                <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 15px;"><strong>Kuruluş Yılı:</strong> 2024</p>
+                <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 15px;"><strong>Hedef Grup:</strong> Çocuklar, ergenler, gençler, yaşlılar</p>
+                
+                <h4 style="font-size: 1rem; color: #1e293b; margin: 20px 0 10px 0;">Faaliyetler:</h4>
+                <ul style="color: #64748b; font-size: 0.95rem; padding-left: 20px; line-height: 1.6; margin-bottom: 25px;">
+                    <li>Eğitim, panel, konferans ve atölyeler düzenlemek</li>
+                    <li>İnsan hakları, ifade özgürlüğü, göçmen hakları, toplumsal cinsiyet eşitliği gibi alanlarda farkındalık çalışmaları yürütmek</li>
+                    <li>Ulusal ve uluslararası gençlik projeleri geliştirmek</li>
+                </ul>
+            </div>
+
+            <div style="background: #f8fafc; padding: 20px; border-radius: 16px; font-size: 0.9rem; color: #475569; border: 1px solid #e2e8f0;">
+                <div style="margin-bottom: 8px;">📞 +90 507 892 6878</div>
+                <div style="margin-bottom: 8px; word-break: break-all;">📧 gencpsikologlarr.der@gmail.com</div>
+                <div style="margin-bottom: 8px;">📍 Afyonkarahisar, Türkiye</div>
+                <div>📱 IG: @erasmus_youth</div>
+            </div>
+        </div>
+
+        <!-- Partner 2: Lithuania -->
+        <div style="background: white; border-radius: 24px; padding: 40px; box-shadow: 0 15px 40px rgba(0,0,0,0.04); border: 1px solid #f1f5f9; display: flex; flex-direction: column;">
+            <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 25px;">
+                <img src="uploads/lithuania_logo.png" alt="Litvanya" style="width: 80px; height: 80px; object-fit: contain; border-radius: 15px; background: #f8fafc; padding: 10px; border: 1px solid #e2e8f0; flex-shrink: 0;" onerror="this.outerHTML='<div style=\'width: 80px; height: 80px; background: #fef08a; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem;\'>🇱🇹</div>'">
+                <div>
+                    <h3 style="font-size: 1.3rem; font-weight: 800; color: #1e293b; line-height: 1.3;">Center for Social Human Integration – GIJA</h3>
+                    <span style="font-size: 0.9rem; font-weight: 700; color: #ca8a04; background: #fef08a; padding: 4px 12px; border-radius: 20px; display: inline-block; margin-top: 8px;">🇱🇹 Litvanya</span>
+                </div>
+            </div>
+            
+            <div style="flex-grow: 1;">
+                <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 15px;"><strong>Kuruluş Yılı:</strong> 2021</p>
+                <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 15px;"><strong>Hedef Grup:</strong> Gençler, aileler, mülteci gençler</p>
+                
+                <h4 style="font-size: 1rem; color: #1e293b; margin: 20px 0 10px 0;">Faaliyetler:</h4>
+                <ul style="color: #64748b; font-size: 0.95rem; padding-left: 20px; line-height: 1.6; margin-bottom: 25px;">
+                    <li>Psikolojik danışmanlık, kriz önleme</li>
+                    <li>Sosyal içerme projeleri</li>
+                    <li>Seminerler, rehabilitasyon çalışmaları</li>
+                    <li>Yoksulluk ve şiddetle mücadele programları</li>
+                </ul>
+            </div>
+
+            <div style="background: #f8fafc; padding: 20px; border-radius: 16px; font-size: 0.9rem; color: #475569; border: 1px solid #e2e8f0;">
+                <div style="margin-bottom: 8px;">📞 +370 655 47175</div>
+                <div style="margin-bottom: 8px; word-break: break-all;">📧 zmogauscentras.gija@gmail.com</div>
+                <div>📍 Tauragė, Litvanya</div>
+            </div>
+        </div>
+
+        <!-- Partner 3: Czechia -->
+        <div style="background: white; border-radius: 24px; padding: 40px; box-shadow: 0 15px 40px rgba(0,0,0,0.04); border: 1px solid #f1f5f9; display: flex; flex-direction: column;">
+            <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 25px;">
+                <img src="uploads/czech_logo.svg" alt="Çekya" style="width: 80px; height: 80px; object-fit: contain; border-radius: 15px; background: #f8fafc; padding: 10px; border: 1px solid #e2e8f0; flex-shrink: 0;" onerror="this.outerHTML='<div style=\'width: 80px; height: 80px; background: #bfdbfe; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem;\'>🇨🇿</div>'">
+                <div>
+                    <h3 style="font-size: 1.3rem; font-weight: 800; color: #1e293b; line-height: 1.3;">European Youth Centre Břeclav (EYCB)</h3>
+                    <span style="font-size: 0.9rem; font-weight: 700; color: #2563eb; background: #dbeafe; padding: 4px 12px; border-radius: 20px; display: inline-block; margin-top: 8px;">🇨🇿 Çekya</span>
+                </div>
+            </div>
+            
+            <div style="flex-grow: 1;">
+                <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 15px;"><strong>Kuruluş Yılı:</strong> 2007</p>
+                <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 15px;"><strong>Hedef Grup:</strong> Gençler (özellikle dezavantajlı, azınlıklar, sosyal dışlanma yaşayan gençler, yetimler)</p>
+                
+                <h4 style="font-size: 1rem; color: #1e293b; margin: 20px 0 10px 0;">Faaliyetler:</h4>
+                <ul style="color: #64748b; font-size: 0.95rem; padding-left: 20px; line-height: 1.6; margin-bottom: 25px;">
+                    <li>Erasmus+ ve Avrupa Gençlik Programları kapsamında uluslararası projelere katılmak</li>
+                    <li>Kamuya açık seminerler, eğitimler ve bilgilendirme etkinlikleri düzenlemek</li>
+                    <li>Gençlere AB fırsatlarını tanıtmak ve STK'lar arasında ağlar kurmak</li>
+                </ul>
+            </div>
+
+            <div style="background: #f8fafc; padding: 20px; border-radius: 16px; font-size: 0.9rem; color: #475569; border: 1px solid #e2e8f0;">
+                <div style="margin-bottom: 8px;">📞 +420 776 258 745</div>
+                <div style="margin-bottom: 8px;">📧 info@eycb.eu</div>
+                <div style="margin-bottom: 8px; word-break: break-all;">🌐 <a href="https://eycb.eu/en/" target="_blank" style="color: #2563eb; text-decoration: none;">eycb.eu/en/</a></div>
+                <div style="margin-bottom: 8px;">📍 Sady 28. října 1, Břeclav 690 02</div>
+                <div>📱 IG: @eycb.info | FB: @EYCBreclav</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+</article></div></div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div><h3>Embracing Diversity</h3><p>Erasmus+ Projesi</p></div>
+      <div><h4>Navigasyon</h4><ul><li><a href="index.html" style="color:white;text-decoration:none">Ana Sayfa</a></li></ul></div>
+      <div><h4>İletişim</h4><p>gencpsikologlarr.der@gmail.com</p></div>
+    </div>
+  </footer>
+  <script>
+    function filterGallery(cat) {
+      document.querySelectorAll('.gallery-card').forEach(c => {
+        c.classList.toggle('hidden', cat !== 'all' && c.dataset.category !== cat);
+      });
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.toggle('active', b.innerText.includes(cat) || (cat === 'all' && (b.innerText.includes('Tümü') || b.innerText.includes('All'))));
+      });
+    }
+  </script>
+<script>
+function switchLang(lang) {
+  var page = location.pathname.split('/').pop().replace('.html','').replace('_en','').replace('_tr','');
+  if (!page || page === '' || page === 'index') page = 'index';
+  if (lang === 'en') location.href = page + '_en.html';
+  else location.href = (page === 'index' ? 'index' : page) + '.html';
+}
+</script>
+</body>
+</html>
