@@ -34,6 +34,17 @@
     .site-footer { background: #0f172a; color: #f8fafc; padding: 80px 40px; margin-top: 100px; }
     .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; }
     @media (max-width: 768px) { .main-nav { display: none; } .hero-title { font-size: 2.5rem; } .footer-content { grid-template-columns: 1fr; } }
+    .video-modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(8px); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .video-modal-backdrop.open { display: flex; }
+    .video-modal-card { position: relative; width: min(92vw, 860px); background: #0f172a; border-radius: 24px; overflow: hidden; box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.12); }
+    .video-modal-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; background: rgba(15, 23, 42, 0.95); color: #f8fafc; }
+    .video-modal-title { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.05rem; }
+    .video-modal-actions { display: flex; align-items: center; gap: 10px; }
+    .video-unmute-btn { background: var(--primary); color: #fff; border: none; border-radius: 999px; padding: 6px 14px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: opacity 0.2s; }
+    .video-unmute-btn:hover { opacity: 0.9; }
+    .video-modal-close { width: 34px; height: 34px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.12); color: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+    .video-modal-close:hover { background: rgba(255, 255, 255, 0.24); }
+    .video-modal-player { width: 100%; max-height: 78vh; display: block; background: #000; }
   </style>
 </head>
 <body>
@@ -161,5 +172,53 @@ function switchLang(lang) {
   else location.href = (page === 'index' ? 'index' : page) + '.html';
 }
 </script>
+  <div id="videoModal" class="video-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="video-modal-card">
+      <div class="video-modal-header">
+        <span id="videoModalTitle" class="video-modal-title">Embracing Diversity — Intro Video</span>
+        <div class="video-modal-actions">
+          <button type="button" id="videoUnmuteBtn" class="video-unmute-btn">🔊 Unmute</button>
+          <button type="button" id="videoCloseBtn" class="video-modal-close" aria-label="Close">&times;</button>
+        </div>
+      </div>
+      <video id="introVideo" class="video-modal-player" autoplay muted playsinline controls preload="auto">
+        <source src="uploads/embracing.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var modal = document.getElementById('videoModal');
+      var video = document.getElementById('introVideo');
+      var closeBtn = document.getElementById('videoCloseBtn');
+      var unmuteBtn = document.getElementById('videoUnmuteBtn');
+      var seenKey = 'ed_intro_video_seen';
+
+      function closeModal() {
+        modal.classList.remove('open');
+        video.pause();
+        try { sessionStorage.setItem(seenKey, '1'); } catch (e) {}
+      }
+
+      if (!sessionStorage.getItem(seenKey)) {
+        modal.classList.add('open');
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+
+      unmuteBtn.addEventListener('click', function () {
+        video.muted = !video.muted;
+        unmuteBtn.textContent = video.muted ? '🔊 Unmute' : '🔇 Mute';
+      });
+
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
+    })();
+  </script>
 </body>
 </html>
