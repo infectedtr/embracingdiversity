@@ -36,6 +36,50 @@
     .site-footer { background: #0f172a; color: #f8fafc; padding: 80px 40px; margin-top: 100px; }
     .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; }
     @media (max-width: 768px) { .main-nav { display: none; } .hero-title { font-size: 2.5rem; } .footer-content { grid-template-columns: 1fr; } }
+    html, body { overflow-x: hidden; }
+    img, video { max-width: 100%; }
+    .header-container { position: relative; }
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .mobile-menu-btn { display: none; background: rgba(99, 102, 241, 0.1); color: var(--primary); border: none; border-radius: 10px; width: 42px; height: 42px; font-size: 1.35rem; cursor: pointer; align-items: center; justify-content: center; }
+    .has-dropdown { position: relative; }
+    .dropdown-content { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(10px); background: white; min-width: 200px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); opacity: 0; visibility: hidden; transition: 0.3s; padding: 8px; border: 1px solid #f1f5f9; z-index: 1001; }
+    .dropdown-content .nav-link { display: block; width: 100%; }
+    .has-dropdown:hover .dropdown-content { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+    @media (max-width: 1100px) {
+      .header-container { padding: 0 20px; height: 74px; }
+      .logo-img { height: 40px; }
+      .logo-title { font-size: 1.15rem; }
+      .mobile-menu-btn { display: inline-flex; }
+      .nav-menu { display: none; position: absolute; top: 74px; left: 0; right: 0; background: rgba(255,255,255,0.98); backdrop-filter: blur(12px); border-bottom: 1px solid #e2e8f0; box-shadow: 0 15px 40px rgba(0,0,0,0.08); padding: 16px 20px; z-index: 999; }
+      .nav-menu.open { display: block; }
+      .nav-menu ul { flex-direction: column; gap: 4px; }
+      .nav-menu .nav-link { display: block; padding: 11px 14px; }
+      .has-dropdown .dropdown-content { position: static; transform: none; opacity: 1; visibility: visible; box-shadow: none; border: none; padding: 2px 0 4px 16px; background: transparent; min-width: 0; }
+    }
+    @media (max-width: 768px) {
+      .hero-section { padding: 48px 16px 28px; }
+      .hero-title { font-size: 2.1rem; }
+      .content-wrapper { padding: 0 16px 60px; }
+      .page-card { padding: 20px 14px; border-radius: 24px; }
+      .video-card { padding: 14px; border-radius: 20px; }
+      .filter-bar { flex-wrap: wrap; gap: 8px; }
+      .filter-btn { padding: 10px 16px; font-size: 0.9rem; }
+      .site-footer { padding: 48px 20px; margin-top: 60px; }
+      .footer-content { grid-template-columns: 1fr; gap: 28px; }
+      .hero-wrapper { padding: 28px 0 !important; }
+      .hero-wrapper h2 { font-size: 2.15rem !important; }
+      .hero-wrapper p { font-size: 1.05rem !important; margin-bottom: 28px !important; }
+      .logo-hero-container > div { padding: 20px !important; border-radius: 24px !important; }
+      .logo-hero-container img { width: 100%; max-width: 240px !important; }
+      .stats-grid { margin: 40px 0 36px !important; gap: 16px !important; }
+      .stat-card { padding: 24px !important; border-radius: 24px !important; }
+      .mobility-highlight { margin-top: 48px !important; }
+      .mobility-highlight > div:first-child { flex-wrap: wrap; gap: 10px; margin-bottom: 24px !important; }
+      .mobility-highlight h2 { font-size: 1.8rem !important; }
+      .mobility-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
+      .mobility-box { padding: 18px !important; border-radius: 24px !important; }
+      [style*="minmax(320px"], [style*="minmax(300px"] { grid-template-columns: 1fr !important; }
+    }
   </style>
 </head>
 <body>
@@ -76,12 +120,16 @@
           <li class="">
             <a href="slides_en.html" class="nav-link ">Presentation</a>
           </li>
-          <li class="">
-            <a href="video_en.html" class="nav-link ">Thematic Film</a>
+          <li class="has-dropdown">
+            <a href="video_en.html" class="nav-link ">Thematic Film ▾</a>
+            <div class="dropdown-content">
+              <a href="video_en.html" class="nav-link ">Thematic Film</a>
+              <a href="interview_en.html" class="nav-link ">Interview</a>
+            </div>
           </li>
     </ul>
   </nav>
-      <a href="javascript:switchLang('tr')" style="text-decoration:none; font-weight:800; color:var(--primary);">TR</a>
+      <div class="header-actions"><button type="button" class="mobile-menu-btn" aria-label="Menu" aria-expanded="false">☰</button><a href="javascript:switchLang('tr')" style="text-decoration:none; font-weight:800; color:var(--primary);">TR</a></div>
     </div>
   </header>
   <main>
@@ -124,5 +172,17 @@ function switchLang(lang) {
   else location.href = (page === 'index' ? 'index' : page) + '.html';
 }
 </script>
+  <script>
+    (function () {
+      var btn = document.querySelector('.mobile-menu-btn');
+      var nav = document.querySelector('.nav-menu');
+      if (btn && nav) {
+        btn.addEventListener('click', function () {
+          var isOpen = nav.classList.toggle('open');
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
