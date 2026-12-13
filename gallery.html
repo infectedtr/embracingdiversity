@@ -80,6 +80,15 @@
       .mobility-box { padding: 18px !important; border-radius: 24px !important; }
       [style*="minmax(320px"], [style*="minmax(300px"] { grid-template-columns: 1fr !important; }
     }
+    .filter-dropdown { position: relative; display: inline-block; }
+    .filter-submenu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(6px); background: white; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); padding: 6px; border: 1px solid #f1f5f9; opacity: 0; visibility: hidden; transition: 0.25s; z-index: 50; min-width: 245px; }
+    .filter-dropdown:hover .filter-submenu, .filter-dropdown.open .filter-submenu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+    .filter-subbtn { display: block; width: 100%; text-align: left; padding: 10px 14px; border: none; background: transparent; border-radius: 12px; color: #475569; font-weight: 700; cursor: pointer; font-size: 0.9rem; }
+    .filter-subbtn:hover, .filter-subbtn.active { background: rgba(37, 99, 235, 0.1); color: var(--primary); }
+    @media (max-width: 768px) {
+      .filter-submenu { position: static; transform: none; opacity: 1; visibility: visible; box-shadow: none; border: none; background: transparent; padding: 6px 0 0; min-width: 0; display: none; }
+      .filter-dropdown.open .filter-submenu { display: block; }
+    }
   </style>
 </head>
 <body>
@@ -138,66 +147,10 @@
       
       <div class="filter-bar">
         <button class="filter-btn active" onclick="filterGallery('all')">✨ Tümü</button>
-        <button class="filter-btn" onclick="filterGallery('Çekya')">🇨🇿 Çekya</button><button class="filter-btn" onclick="filterGallery('Türkiye')">🇹🇷 Türkiye</button><button class="filter-btn" onclick="filterGallery('Litvanya')">🇱🇹 Litvanya</button><button class="filter-btn" onclick="filterGallery('Taste Map: Bread Workshop')">🍞 Taste Map: Bread Workshop</button>
+        <button class="filter-btn" onclick="filterGallery('Çekya')">🇨🇿 Çekya</button><div class="filter-dropdown" id="trFilterDropdown"><button class="filter-btn" onclick="filterGallery('Türkiye')">🇹🇷 Türkiye ▾</button><div class="filter-submenu"><button class="filter-subbtn" onclick="filterGallery('Taste Map: Bread Workshop')">🍞 Taste Map: Bread Workshop</button></div></div><button class="filter-btn" onclick="filterGallery('Litvanya')">🇱🇹 Litvanya</button>
       </div>
     
-      <div class="gallery-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; margin-top: 40px;">
-        
-          <div class="gallery-card" data-category="Taste Map: Bread Workshop" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
-            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
-              <img src="uploads/taste_map/image1.png" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
-            </div>
-            <div style="padding: 15px 20px;">
-              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Taste Map: Bread Workshop</span>
-            </div>
-          </div>
-
-          <div class="gallery-card" data-category="Taste Map: Bread Workshop" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
-            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
-              <img src="uploads/taste_map/image2.jpg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
-            </div>
-            <div style="padding: 15px 20px;">
-              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Taste Map: Bread Workshop</span>
-            </div>
-          </div>
-
-          <div class="gallery-card" data-category="Taste Map: Bread Workshop" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
-            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
-              <img src="uploads/taste_map/image3.jpg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
-            </div>
-            <div style="padding: 15px 20px;">
-              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Taste Map: Bread Workshop</span>
-            </div>
-          </div>
-
-          <div class="gallery-card" data-category="Taste Map: Bread Workshop" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
-            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
-              <img src="uploads/taste_map/image4.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
-            </div>
-            <div style="padding: 15px 20px;">
-              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Taste Map: Bread Workshop</span>
-            </div>
-          </div>
-
-          <div class="gallery-card" data-category="Taste Map: Bread Workshop" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
-            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
-              <img src="uploads/taste_map/image5.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
-            </div>
-            <div style="padding: 15px 20px;">
-              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Taste Map: Bread Workshop</span>
-            </div>
-          </div>
-
-          <div class="gallery-card" data-category="Taste Map: Bread Workshop" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
-            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
-              <img src="uploads/taste_map/image6.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
-            </div>
-            <div style="padding: 15px 20px;">
-              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Taste Map: Bread Workshop</span>
-            </div>
-          </div>
-        
-          <div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+      <div class="gallery-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; margin-top: 40px;"><div class="gallery-card" data-category="Çekya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
             <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
               <img src="uploads/imported_1777639030578_7425.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
             </div>
@@ -575,7 +528,64 @@
             </div>
           </div>
         
-          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+          
+        
+          <div class="gallery-card" data-category="Taste Map: Bread Workshop" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/taste_map/image1.png" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Taste Map: Bread Workshop</span>
+            </div>
+          </div>
+
+          <div class="gallery-card" data-category="Taste Map: Bread Workshop" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/taste_map/image2.jpg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Taste Map: Bread Workshop</span>
+            </div>
+          </div>
+
+          <div class="gallery-card" data-category="Taste Map: Bread Workshop" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/taste_map/image3.jpg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Taste Map: Bread Workshop</span>
+            </div>
+          </div>
+
+          <div class="gallery-card" data-category="Taste Map: Bread Workshop" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/taste_map/image4.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Taste Map: Bread Workshop</span>
+            </div>
+          </div>
+
+          <div class="gallery-card" data-category="Taste Map: Bread Workshop" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/taste_map/image5.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Taste Map: Bread Workshop</span>
+            </div>
+          </div>
+
+          <div class="gallery-card" data-category="Taste Map: Bread Workshop" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
+            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
+              <img src="uploads/taste_map/image6.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
+            </div>
+            <div style="padding: 15px 20px;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Taste Map: Bread Workshop</span>
+            </div>
+          </div>
+        
+          
+        <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
             <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
               <img src="uploads/imported_1777639030627_4333.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
             </div>
@@ -1757,12 +1767,21 @@
   </footer>
   <script>
     function filterGallery(cat) {
+      var trDrop = document.getElementById('trFilterDropdown');
       document.querySelectorAll('.gallery-card').forEach(c => {
-        c.classList.toggle('hidden', cat !== 'all' && c.dataset.category !== cat);
+        var show = (cat === 'all') || (c.dataset.category === cat) || (cat === 'Türkiye' && c.dataset.category === 'Taste Map: Bread Workshop');
+        c.classList.toggle('hidden', !show);
       });
       document.querySelectorAll('.filter-btn').forEach(b => {
-        b.classList.toggle('active', b.innerText.includes(cat) || (cat === 'all' && (b.innerText.includes('Tümü') || b.innerText.includes('All'))));
+        var isTrParent = (cat === 'Taste Map: Bread Workshop' && b.innerText.includes('Türkiye'));
+        b.classList.toggle('active', isTrParent || b.innerText.includes(cat) || (cat === 'all' && (b.innerText.includes('Tümü') || b.innerText.includes('All'))));
       });
+      document.querySelectorAll('.filter-subbtn').forEach(b => {
+        b.classList.toggle('active', b.innerText.includes(cat));
+      });
+      if (trDrop) {
+        trDrop.classList.toggle('open', cat === 'Türkiye' || cat === 'Taste Map: Bread Workshop');
+      }
     }
   </script>
 <script>
