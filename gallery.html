@@ -89,6 +89,25 @@
       .filter-submenu { position: static; transform: none; opacity: 1; visibility: visible; box-shadow: none; border: none; background: transparent; padding: 6px 0 0; min-width: 0; display: none; }
       .filter-dropdown.open .filter-submenu { display: block; }
     }
+    .gallery-card img { cursor: zoom-in; }
+    .gallery-card:hover img { transform: scale(1.04); }
+    .lightbox-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(8px); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .lightbox-backdrop.open { display: flex; }
+    .lightbox-content { position: relative; max-width: 92vw; max-height: 90vh; display: flex; flex-direction: column; align-items: center; }
+    .lightbox-img { max-width: 92vw; max-height: 82vh; border-radius: 16px; object-fit: contain; box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5); background: #0f172a; }
+    .lightbox-caption { margin-top: 12px; color: #e2e8f0; font-size: 0.95rem; font-weight: 600; text-align: center; }
+    .lightbox-close { position: fixed; top: 20px; right: 24px; width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; z-index: 10000; }
+    .lightbox-close:hover { background: rgba(255, 255, 255, 0.28); }
+    .lightbox-nav { position: fixed; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; z-index: 10000; }
+    .lightbox-nav:hover { background: rgba(255, 255, 255, 0.28); }
+    .lightbox-prev { left: 18px; }
+    .lightbox-next { right: 18px; }
+    @media (max-width: 768px) {
+      .lightbox-nav { width: 40px; height: 40px; font-size: 1.4rem; }
+      .lightbox-prev { left: 8px; }
+      .lightbox-next { right: 8px; }
+      .lightbox-close { top: 12px; right: 12px; width: 38px; height: 38px; }
+    }
   </style>
 </head>
 <body>
@@ -1397,70 +1416,7 @@
         
           <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
             <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
-              <img src="uploads/imported_1777639030726_251.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
-            </div>
-            <div style="padding: 15px 20px;">
-              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
-            </div>
-          </div>
-        
-          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
-            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
-              <img src="uploads/imported_1777639030727_3634.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
-            </div>
-            <div style="padding: 15px 20px;">
-              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
-            </div>
-          </div>
-        
-          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
-            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
               <img src="uploads/imported_1777639030728_7379.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
-            </div>
-            <div style="padding: 15px 20px;">
-              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
-            </div>
-          </div>
-        
-          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
-            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
-              <img src="uploads/imported_1777639030730_9509.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
-            </div>
-            <div style="padding: 15px 20px;">
-              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
-            </div>
-          </div>
-        
-          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
-            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
-              <img src="uploads/imported_1777639030731_1139.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
-            </div>
-            <div style="padding: 15px 20px;">
-              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
-            </div>
-          </div>
-        
-          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
-            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
-              <img src="uploads/imported_1777639030732_4473.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
-            </div>
-            <div style="padding: 15px 20px;">
-              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
-            </div>
-          </div>
-        
-          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
-            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
-              <img src="uploads/imported_1777639030734_2253.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
-            </div>
-            <div style="padding: 15px 20px;">
-              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
-            </div>
-          </div>
-        
-          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
-            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
-              <img src="uploads/imported_1777639030735_642.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
             </div>
             <div style="padding: 15px 20px;">
               <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
@@ -1488,15 +1444,6 @@
           <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
             <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
               <img src="uploads/imported_1777639030737_4913.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
-            </div>
-            <div style="padding: 15px 20px;">
-              <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
-            </div>
-          </div>
-        
-          <div class="gallery-card" data-category="Litvanya" style="border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease;">
-            <div style="aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9;">
-              <img src="uploads/imported_1777639030738_4842.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
             </div>
             <div style="padding: 15px 20px;">
               <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Litvanya</span>
@@ -1802,6 +1749,68 @@ function switchLang(lang) {
           btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         });
       }
+    })();
+  </script>
+  <div id="galleryLightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Fotoğraf Önizleme">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Kapat">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Önceki">&#8249;</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" class="lightbox-img" src="" alt="">
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Sonraki">&#8250;</button>
+  </div>
+  <script>
+    (function () {
+      var lb = document.getElementById('galleryLightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbCap = document.getElementById('lightboxCaption');
+      var btnClose = document.getElementById('lightboxClose');
+      var btnPrev = document.getElementById('lightboxPrev');
+      var btnNext = document.getElementById('lightboxNext');
+      var currentItems = [];
+      var currentIndex = 0;
+
+      function getVisibleCards() {
+        return Array.prototype.slice.call(document.querySelectorAll('.gallery-card:not(.hidden)'));
+      }
+
+      function showAt(idx) {
+        if (!currentItems.length) return;
+        currentIndex = (idx + currentItems.length) % currentItems.length;
+        var card = currentItems[currentIndex];
+        var img = card.querySelector('img');
+        var cat = card.dataset.category || '';
+        lbImg.src = img.getAttribute('src');
+        lbImg.alt = cat;
+        lbCap.textContent = (cat ? cat + ' — ' : '') + (currentIndex + 1) + ' / ' + currentItems.length;
+      }
+
+      document.querySelectorAll('.gallery-card img').forEach(function (img) {
+        img.addEventListener('click', function () {
+          currentItems = getVisibleCards();
+          var card = img.closest('.gallery-card');
+          var idx = currentItems.indexOf(card);
+          showAt(idx >= 0 ? idx : 0);
+          lb.classList.add('open');
+        });
+      });
+
+      function closeLb() {
+        lb.classList.remove('open');
+        lbImg.src = '';
+      }
+
+      btnClose.addEventListener('click', closeLb);
+      btnPrev.addEventListener('click', function (e) { e.stopPropagation(); showAt(currentIndex - 1); });
+      btnNext.addEventListener('click', function (e) { e.stopPropagation(); showAt(currentIndex + 1); });
+      lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLb();
+        else if (e.key === 'ArrowLeft') showAt(currentIndex - 1);
+        else if (e.key === 'ArrowRight') showAt(currentIndex + 1);
+      });
     })();
   </script>
 </body>
